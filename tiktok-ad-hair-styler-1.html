@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Ad Script – 3-in-1 Hair Styler</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #111111;
+    --border: #222;
+    --accent: #ff2d55;
+    --accent2: #ff6b35;
+    --text: #f0f0f0;
+    --muted: #666;
+    --tag-bg: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.5s ease both;
+  }
+
+  .platform-badge {
+    background: linear-gradient(135deg, #ff2d55, #ff6b35);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: white;
+  }
+
+  .header-meta {
+    flex: 1;
+  }
+
+  .header-meta h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    line-height: 1;
+  }
+
+  .header-meta p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  .duration-pill {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Phone mockup */
+  .phone-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .phone {
+    width: 240px;
+    height: 420px;
+    background: #1a1a1a;
+    border-radius: 36px;
+    border: 2px solid #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(255,45,85,0.15), 0 0 0 1px #333;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 8px;
+    background: #0a0a0a;
+    border-radius: 10px;
+    z-index: 10;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #1a0a14 0%, #0d0d1a 50%, #0a0d0a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .phone-emoji {
+    font-size: 48px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .phone-hook {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    color: white;
+  }
+
+  .phone-hook span {
+    color: var(--accent);
+  }
+
+  .phone-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+
+  .tiktok-ui {
+    position: absolute;
+    right: 10px;
+    bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .tiktok-icon {
+    font-size: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .tiktok-icon span {
+    font-size: 9px;
+    color: #aaa;
+  }
+
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    animation: progress 30s linear infinite;
+    border-radius: 0 2px 0 0;
+  }
+
+  /* Script sections */
+  .script-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .beat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .beat-card:hover {
+    border-color: #333;
+  }
+
+  .beat-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .beat-card.hook::before { background: var(--accent); }
+  .beat-card.problem::before { background: #ff9f0a; }
+  .beat-card.solution::before { background: #30d158; }
+  .beat-card.proof::before { background: #0a84ff; }
+  .beat-card.cta::before { background: #bf5af2; }
+
+  .beat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .beat-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .beat-icon {
+    font-size: 16px;
+  }
+
+  .beat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    color: #ccc;
+  }
+
+  .beat-time {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 9px;
+  }
+
+  .beat-script {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .beat-script strong {
+    color: white;
+    font-weight: 600;
+  }
+
+  .beat-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: #161616;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+
+  .beat-note-icon {
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Tips section */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .tip-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tip-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .tip-value.accent { color: var(--accent); }
+  .tip-value.green { color: #30d158; }
+
+  /* Caption section */
+  .caption-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 28px;
+    animation: fadeUp 0.6s 0.35s ease both;
+    position: relative;
+  }
+
+  .caption-text {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #ddd;
+  }
+
+  .caption-text .hashtag {
+    color: #0a84ff;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  @keyframes progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="platform-badge">TikTok</div>
+    <div class="header-meta">
+      <h1>3-in-1 Hair Styler Ad</h1>
+      <p>VividFindZone.shop · Ready to film</p>
+    </div>
+    <div class="duration-pill">⏱ 30 sec</div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-emoji">💇‍♀️</div>
+        <div class="phone-hook">My hair used to take <span>45 minutes.</span><br>Now it takes 5.</div>
+        <button class="phone-cta">Shop Now →</button>
+      </div>
+      <div class="tiktok-ui">
+        <div class="tiktok-icon">❤️<span>24.3K</span></div>
+        <div class="tiktok-icon">💬<span>841</span></div>
+        <div class="tiktok-icon">↗️<span>Share</span></div>
+      </div>
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <div class="script-container">
+    <div class="section-label">📋 Full Script — Word for Word</div>
+
+    <!-- Hook -->
+    <div class="beat-card hook">
+      <div class="beat-header">
+        <div class="beat-title">
+          <span class="beat-icon">🎣</span>
+          <span class="beat-name">THE HOOK</span>
+        </div>
+        <span class="beat-time">0–3 sec</span>
+      </div>
+      <div class="beat-script">
+        <strong>"My hair used to take 45 minutes every single morning."</strong>
+      </div>
+      <div class="beat-note">
+        <span class="beat-note-icon">🎬</span>
+        Show yourself looking frustrated, hair messy, clock on wall. No product yet. Make them feel the pain.
+      </div>
+    </div>
+
+    <!-- Problem -->
+    <div class="beat-card problem">
+      <div class="beat-header">
+        <div class="beat-title">
+          <span class="beat-icon">😤</span>
+          <span class="beat-name">AGITATE THE PROBLEM</span>
+        </div>
+        <span class="beat-time">3–8 sec</span>
+      </div>
+      <div class="beat-script">
+        <strong>"I was using a blow dryer, then a straightener, then a brush — THREE tools, every day. My arms were tired, my hair was frizzy anyway, and I was always late."</strong>
+      </div>
+      <div class="beat-note">
+        <span class="beat-note-icon">🎬</span>
+        Show all 3 old tools laid out on a counter. Quick cuts. Relatable chaos energy.
+      </div>
+    </div>
+
+    <!-- Solution -->
+    <div class="beat-card solution">
+      <div class="beat-header">
+        <div class="beat-title">
+          <span class="beat-icon">✨</span>
+          <span class="beat-name">THE SOLUTION</span>
+        </div>
+        <span class="beat-time">8–18 sec</span>
+      </div>
+      <div class="beat-script">
+        <strong>"Then I found this. It's a 3-in-1 — it dries, straightens, AND styles at the same time. One tool. Five minutes. And my hair actually looks good."</strong>
+      </div>
+      <div class="beat-note">
+        <span class="beat-note-icon">🎬</span>
+        Hold up the product. Show it in use. Quick demo of the result — smooth, shiny hair. Use good lighting, this is the money shot.
+      </div>
+    </div>
+
+    <!-- Proof -->
+    <div class="beat-card proof">
+      <div class="beat-header">
+        <div class="beat-title">
+          <span class="beat-icon">⭐</span>
+          <span class="beat-name">SOCIAL PROOF</span>
+        </div>
+        <span class="beat-time">18–24 sec</span>
+      </div>
+      <div class="beat-script">
+        <strong>"Thousands of people are already using it — and honestly, I don't know why I didn't find this sooner."</strong>
+      </div>
+      <div class="beat-note">
+        <span class="beat-note-icon">🎬</span>
+        Optional: show a quick screenshot of reviews or comments. Builds trust fast.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="beat-card cta">
+      <div class="beat-header">
+        <div class="beat-title">
+          <span class="beat-icon">🛒</span>
+          <span class="beat-name">CALL TO ACTION</span>
+        </div>
+        <span class="beat-time">24–30 sec</span>
+      </div>
+      <div class="beat-script">
+        <strong>"Link in bio — use code <span style="color:#bf5af2">TIKTOK10</span> for 10% off. Thank me later."</strong>
+      </div>
+      <div class="beat-note">
+        <span class="beat-note-icon">🎬</span>
+        Point to the "link in bio" visually. Smile. End on confidence — not a plea.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Tips grid -->
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-label">Best Posting Time</div>
+      <div class="tip-value accent">7–9 AM or 6–9 PM</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Discount Code</div>
+      <div class="tip-value green">TIKTOK10</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Film Style</div>
+      <div class="tip-value">Vertical · Natural light · Phone camera</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Tone</div>
+      <div class="tip-value">Casual, relatable — NOT a polished ad</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Caption -->
+  <div class="caption-box">
+    <div class="section-label">✍️ Ready-to-Post Caption</div>
+    <button class="copy-btn" onclick="copyCaption()">Copy</button>
+    <div class="caption-text" id="caption">
+      POV: you finally stopped doing your hair in 3 steps 💇‍♀️✨<br><br>
+      This 3-in-1 styler changed my whole morning routine — no more juggling tools, no more frizz, no more being late 😭<br><br>
+      Link in bio 👆 Use code <strong>TIKTOK10</strong> for 10% off!<br><br>
+      <span class="hashtag">#HairTok #HairRoutine #HairStyling #MorningRoutine #HairTips #GetReadyWithMe #HairTools #BeautyTok #VividFindZone</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function copyCaption() {
+    const text = `POV: you finally stopped doing your hair in 3 steps 💇‍♀️✨\n\nThis 3-in-1 styler changed my whole morning routine — no more juggling tools, no more frizz, no more being late 😭\n\nLink in bio 👆 Use code TIKTOK10 for 10% off!\n\n#HairTok #HairRoutine #HairStyling #MorningRoutine #HairTips #GetReadyWithMe #HairTools #BeautyTok #VividFindZone`;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✓ Copied!';
+      btn.style.color = '#30d158';
+      btn.style.borderColor = '#30d158';
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
